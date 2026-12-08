@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Control room — Cinewave{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'booking/css/site.css' %}">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">C</span><span>cine<span class="brand-light">wave</span></span></a>
+    <div class="admin-top-actions"><span class="manager-label">VENUE MANAGER</span><a href="{% url 'home' %}">View website ↗</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div>
+  </header>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <span class="sidebar-heading">WORKSPACE</span>
+      <a class="sidebar-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}" href="{% url 'admin_dashboard' %}"><span>◫</span> Overview</a>
+      <span class="sidebar-heading sidebar-spaced">CINEMA</span>
+      <a class="sidebar-link {% if 'movie' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'manage_movies' %}"><span>▣</span> Movies</a>
+      <a class="sidebar-link {% if 'theatre' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'manage_theatres' %}"><span>▤</span> Theatres</a>
+      <a class="sidebar-link {% if 'show' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'manage_shows' %}"><span>◷</span> Showtimes</a>
+      <span class="sidebar-heading sidebar-spaced">GUESTS</span>
+      <a class="sidebar-link {% if 'booking' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'manage_bookings' %}"><span>▧</span> Bookings</a>
+      <a class="sidebar-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}" href="{% url 'reports' %}"><span>⌁</span> Reports</a>
+      <div class="sidebar-note"><span class="live-dot"></span><span><strong>All systems ready</strong><small>Local cinema workspace</small></span></div>
+    </aside>
+    <main class="admin-content">
+      {% if messages %}<div class="message-stack">{% for message in messages %}<div class="flash flash-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

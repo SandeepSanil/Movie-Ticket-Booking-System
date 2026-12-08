@@ -1,0 +1,19 @@
+<article class="movie-card">
+  <a class="movie-card-link" href="{% url 'movie_detail' movie.movie_id %}">
+    {% if movie.poster_url %}
+      <div class="movie-poster"><img src="{{ movie.poster_url }}" alt="Poster for {{ movie.movie_title }}" loading="lazy"></div>
+    {% else %}
+      <div class="movie-poster poster-art poster-art--{{ forloop.counter0|default:0 }}">
+        <span class="poster-kicker">{{ movie.genre|default:"FEATURE FILM" }}</span>
+        <span class="poster-monogram">{{ movie.movie_title|slice:":1" }}</span>
+        <span class="poster-title">{{ movie.movie_title }}</span>
+        <span class="poster-bottom">CINEWAVE · NOW SHOWING</span>
+      </div>
+    {% endif %}
+    <div class="movie-meta">
+      <div><h3>{{ movie.movie_title }}</h3><p>{{ movie.genre|default:"Feature film" }}{% if movie.language %} · {{ movie.language }}{% endif %}</p></div>
+      {% if movie.rating %}<span class="rating"><span aria-hidden="true">★</span> {{ movie.rating }}</span>{% endif %}
+    </div>
+    <div class="movie-card-footer"><span>{% if movie.duration_minutes %}{{ movie.duration_minutes }} min{% else %}Now showing{% endif %}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+  </a>
+</article>

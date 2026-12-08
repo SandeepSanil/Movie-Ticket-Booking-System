@@ -1,0 +1,14 @@
+{% extends 'booking/admin_base.html' %}
+{% block title %}Booking #{{ booking.booking_id }} — Cinewave Control Room{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><a class="back-link back-link-dark" href="{% url 'manage_bookings' %}">← All bookings</a><span class="eyebrow eyebrow-dark">RESERVATION DETAILS</span><h1>Booking #{{ booking.booking_id }}<span class="heading-dot">.</span></h1><p>Created {{ booking.booking_date|date:"F j, Y · g:i A" }}</p></div>
+  <div class="heading-actions"><span class="status-pill status-{{ booking.booking_status|lower }}">{{ booking.booking_status }}</span>{% if booking.booking_status == 'Confirmed' %}<form method="post" action="{% url 'booking_cancel' booking.booking_id %}">{% csrf_token %}<button class="button button-outline-danger" type="submit">Cancel booking</button></form>{% endif %}</div>
+</div>
+<div class="detail-admin-grid">
+  <section class="admin-panel"><span class="eyebrow eyebrow-dark">GUEST</span><h2>{{ booking.customer_name }}</h2><div class="detail-pairs"><div><span>Email address</span><strong>{{ booking.customer_email }}</strong></div><div><span>Phone</span><strong>{{ booking.customer_phone|default:"Not provided" }}</strong></div></div></section>
+  <section class="admin-panel"><span class="eyebrow eyebrow-dark">SHOW</span><h2>{{ booking.show.movie.movie_title }}</h2><div class="detail-pairs"><div><span>Theatre</span><strong>{{ booking.show.theatre.theatre_name }}, {{ booking.show.theatre.city }}</strong></div><div><span>Date & time</span><strong>{{ booking.show.show_date|date:"D, d M Y" }} · {{ booking.show.show_time|time:"g:i A" }}</strong></div><div><span>Seat numbers</span><strong>{% for seat in seats %}{{ seat }}{% if not forloop.last %}, {% endif %}{% empty %}Seats released{% endfor %}</strong></div></div></section>
+  <section class="admin-panel"><span class="eyebrow eyebrow-dark">PAYMENT SUMMARY</span><div class="detail-pairs"><div><span>Tickets</span><strong>{{ booking.number_of_tickets }}</strong></div><div><span>Total amount</span><strong>₹{{ booking.total_amount }}</strong></div><div><span>Payment status</span><strong>{{ booking.payment_status }}</strong></div></div>
+    {% if booking.booking_status == 'Confirmed' and booking.payment_status != 'Paid' %}<form method="post" action="{% url 'booking_mark_paid' booking.booking_id %}" class="paid-form">{% csrf_token %}<button class="button button-accent button-small" type="submit">Mark as paid</button><span>Simulated payment only</span></form>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'booking/base.html' %}
+{% block title %}Manager sign in — Cinewave{% endblock %}
+{% block content %}
+<section class="login-section shell">
+  <form class="login-card" method="post">
+    {% csrf_token %}
+    <span class="eyebrow eyebrow-dark">CINEWAVE CONTROL ROOM</span><h1>Welcome back<span class="heading-dot">.</span></h1><p>Sign in with your staff account to manage the cinema.</p>
+    {% if form.errors %}<div class="form-errors">Those details didn't match an account. Please try again.</div>{% endif %}
+    <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}
+    <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button button-accent button-block" type="submit">Sign in <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'booking/base.html' %}
+{% block title %}{{ movie.movie_title }} — Cinewave{% endblock %}
+{% block content %}
+<section class="detail-hero">
+  <div class="detail-backdrop"></div>
+  <div class="shell detail-layout">
+    {% if movie.poster_url %}
+      <div class="detail-poster"><img src="{{ movie.poster_url }}" alt="Poster for {{ movie.movie_title }}"></div>
+    {% else %}
+      <div class="detail-poster poster-art poster-art--2"><span class="poster-kicker">{{ movie.genre|default:"FEATURE FILM" }}</span><span class="poster-monogram">{{ movie.movie_title|slice:":1" }}</span><span class="poster-title">{{ movie.movie_title }}</span><span class="poster-bottom">CINEWAVE ORIGINAL</span></div>
+    {% endif %}
+    <div class="detail-copy">
+      <a class="back-link" href="{% url 'movie_list' %}">← All movies</a>
+      <span class="eyebrow">NOW SHOWING</span>
+      <h1>{{ movie.movie_title }}</h1>
+      <div class="detail-tags">
+        {% if movie.genre %}<span>{{ movie.genre }}</span>{% endif %}
+        {% if movie.language %}<span>{{ movie.language }}</span>{% endif %}
+        {% if movie.duration_minutes %}<span>{{ movie.duration_minutes }} min</span>{% endif %}
+        {% if movie.rating %}<span class="rating"><span aria-hidden="true">★</span> {{ movie.rating }}/10</span>{% endif %}
+      </div>
+      <p class="detail-description">{{ movie.description|default:"Settle in and experience this story on the big screen." }}</p>
+      {% if movie.release_date %}<p class="release-note">In cinemas since {{ movie.release_date|date:"F j, Y" }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+<section class="section shell">
+  <div class="section-heading">
+    <div><span class="eyebrow eyebrow-dark">PICK YOUR SESSION</span><h2>Choose a showtime<span class="heading-dot">.</span></h2></div>
+  </div>
+  {% if shows %}
+    <div class="theatre-list">
+      {% for show in shows %}
+        <div class="theatre-row">
+          <div class="theatre-place"><strong>{{ show.theatre.theatre_name }}</strong><span>{{ show.theatre.location }}{% if show.theatre.location and show.theatre.city %}, {% endif %}{{ show.theatre.city }}</span></div>
+          <div class="theatre-session"><span>{{ show.show_date|date:"D, d M" }}</span><strong>{{ show.show_time|time:"g:i A" }}</strong><span>{{ show.remaining_seats }} seats left</span></div>
+          <div class="theatre-price"><span>from</span><strong>₹{{ show.ticket_price }}</strong></div>
+          <a class="button button-accent button-small" href="{% url 'seat_selection' show.show_id %}">Select seats <span aria-hidden="true">→</span></a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><h3>No upcoming shows</h3><p>There are no scheduled sessions for this movie right now.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

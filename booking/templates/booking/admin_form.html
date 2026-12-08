@@ -1,0 +1,23 @@
+{% extends 'booking/admin_base.html' %}
+{% block title %}{{ title }} — Cinewave Control Room{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><a class="back-link back-link-dark" href="{% url cancel_url %}">← Back to list</a><span class="eyebrow eyebrow-dark">CINEMA MANAGEMENT</span><h1>{{ title }}<span class="heading-dot">.</span></h1><p>Make your updates and save when you’re ready.</p></div></div>
+<form class="admin-panel edit-form" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="field-grid">
+    {% for field in form %}
+      <div class="form-field {% if field.name == 'description' %}field-full{% endif %}">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    {% if poster_form %}
+      <div class="form-field field-full"><label class="form-label" for="{{ poster_form.poster.id_for_label }}">Movie poster</label>{{ poster_form.poster }}<small class="field-help">JPG, PNG or WebP · maximum 5 MB. Optional.</small>{% for error in poster_form.poster.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    {% endif %}
+  </div>
+  <div class="form-actions"><a class="button button-quiet" href="{% url cancel_url %}">Cancel</a><button class="button button-accent" type="submit">{{ submit_label }} <span aria-hidden="true">→</span></button></div>
+</form>
+{% endblock %}

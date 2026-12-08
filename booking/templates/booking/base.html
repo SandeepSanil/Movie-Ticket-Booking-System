@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>{% block title %}Cinewave — stories worth the big screen{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'booking/css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="Cinewave home">
+        <span class="brand-mark">C</span><span>cine<span class="brand-light">wave</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'movie_list' %}">Movies</a>
+        <a href="{% url 'movie_list' %}#now-showing">Now showing</a>
+      </nav>
+      <div class="header-actions">
+        <a class="admin-link" href="{% url 'admin_dashboard' %}">Venue manager</a>
+        <a class="button button-small button-accent" href="{% url 'movie_list' %}">Book tickets</a>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="message-stack" aria-live="polite">
+      {% for message in messages %}
+        <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark">C</span><span>cine<span class="brand-light">wave</span></span></a>
+      <p>Make room for a story.</p>
+      <span>© {% now "Y" %} Cinewave Cinemas</span>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

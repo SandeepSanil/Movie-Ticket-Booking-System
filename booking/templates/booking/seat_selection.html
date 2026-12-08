@@ -1,0 +1,52 @@
+{% extends 'booking/base.html' %}
+{% load static %}
+{% block title %}Choose seats — {{ show.movie.movie_title }}{% endblock %}
+{% block extra_head %}<script src="{% static 'booking/js/seats.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="shell"><a class="back-link" href="{% url 'movie_detail' show.movie.movie_id %}">← Back to movie</a><span class="eyebrow">YOUR NIGHT, YOUR SEATS</span><h1>Pick your seats<span class="heading-dot">.</span></h1><p>{{ show.movie.movie_title }} · {{ show.theatre.theatre_name }} · {{ show.show_date|date:"D, d M" }} at {{ show.show_time|time:"g:i A" }}</p></div>
+</section>
+<section class="section shell seat-page">
+  <div class="seat-layout">
+    <div class="seat-stage">
+      <div class="screen"><span>SCREEN</span></div>
+      <div class="seat-legend"><span><i class="legend-seat legend-available"></i> Available</span><span><i class="legend-seat legend-selected"></i> Selected</span><span><i class="legend-seat legend-booked"></i> Booked</span></div>
+      <div class="seat-map" role="group" aria-label="Choose your seats">
+        {% for row in rows %}
+          <div class="seat-row"><span class="row-label">{{ row.0|slice:":1" }}</span>
+            {% for seat in row %}
+              {% if seat in booked_seats %}
+                <button class="seat seat-booked" type="button" disabled aria-label="{{ seat }} booked">{{ seat|slice:"1:" }}</button>
+              {% else %}
+                <button class="seat" type="button" data-seat="{{ seat }}" aria-pressed="false" aria-label="Select seat {{ seat }}">{{ seat|slice:"1:" }}</button>
+              {% endif %}
+            {% endfor %}
+            <span class="row-label">{{ row.0|slice:":1" }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="seat-hint">The screen is at the top. Choose any available seat to get started.</p>
+    </div>
+    <aside class="booking-summary">
+      <span class="eyebrow eyebrow-dark">YOUR BOOKING</span><h2>Almost there<span class="heading-dot">.</span></h2>
+      <div class="summary-movie"><strong>{{ show.movie.movie_title }}</strong><span>{{ show.theatre.theatre_name }}</span><span>{{ show.show_date|date:"D, d M Y" }} · {{ show.show_time|time:"g:i A" }}</span></div>
+      <div class="summary-line"><span>Tickets</span><strong id="ticket-count">0</strong></div>
+      <div class="summary-line"><span>Selected seats</span><strong id="seat-label">—</strong></div>
+      <div class="summary-total"><span>Total</span><strong>₹<span id="booking-total">0</span></strong></div>
+      <form method="post" action="{% url 'create_booking' show.show_id %}" id="booking-form">
+        {% csrf_token %}
+        {{ booking_form.selected_seats }}
+        <label class="form-label" for="{{ booking_form.customer_name.id_for_label }}">Your name</label>
+        {{ booking_form.customer_name }}
+        <label class="form-label" for="{{ booking_form.customer_email.id_for_label }}">Email address</label>
+        {{ booking_form.customer_email }}
+        <label class="form-label" for="{{ booking_form.customer_phone.id_for_label }}">Phone <span class="muted-copy">(optional)</span></label>
+        {{ booking_form.customer_phone }}
+        <button class="button button-accent button-block booking-submit" type="submit" disabled>Confirm booking <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="secure-note">Payment is simulated for this demo. No card details are collected.</p>
+    </aside>
+  </div>
+</section>
+<script>window.cinewaveTicketPrice = "{{ show.ticket_price }}";</script>
+{% endblock %}

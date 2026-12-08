@@ -1,0 +1,26 @@
+{% extends 'booking/base.html' %}
+{% block title %}Booking confirmed — Cinewave{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="shell confirmation-heading"><span class="confirmation-check">✓</span><span class="eyebrow">YOUR PLANS ARE SET</span><h1>That's a wrap.<span class="heading-dot">.</span></h1><p>Your ticket is ready. We can't wait to see you at the cinema.</p></div>
+</section>
+<section class="section shell ticket-wrap">
+  <article class="ticket">
+    <div class="ticket-main">
+      <div class="ticket-brand"><span class="brand-mark">C</span><span>cine<span class="brand-light">wave</span></span><span class="ticket-label">ADMIT ONE (OR MORE)</span></div>
+      <span class="eyebrow eyebrow-dark">BOOKING #{{ booking.booking_id }}</span>
+      <h2>{{ booking.show.movie.movie_title }}</h2>
+      <p class="ticket-subtitle">{{ booking.show.movie.genre|default:"Feature film" }}{% if booking.show.movie.language %} · {{ booking.show.movie.language }}{% endif %}</p>
+      <div class="ticket-details">
+        <div><span>THE CINEMA</span><strong>{{ booking.show.theatre.theatre_name }}</strong><small>{{ booking.show.theatre.city }}</small></div>
+        <div><span>DATE & TIME</span><strong>{{ booking.show.show_date|date:"D, d M Y" }}</strong><small>{{ booking.show.show_time|time:"g:i A" }}</small></div>
+        <div><span>SEATS</span><strong>{% for seat in seats %}{{ seat }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</strong><small>{{ booking.number_of_tickets }} ticket{{ booking.number_of_tickets|pluralize }}</small></div>
+      </div>
+      <div class="ticket-total"><span>Total · {{ booking.get_payment_status_display|default:booking.payment_status }}</span><strong>₹{{ booking.total_amount }}</strong></div>
+      <p class="ticket-customer">Booked for {{ booking.customer_name }} · {{ booking.customer_email }}</p>
+    </div>
+    <aside class="ticket-stub"><span class="stub-kicker">CINEWAVE</span><div class="barcode" aria-hidden="true"></div><strong>#{{ booking.booking_id }}</strong><span class="status-pill status-{{ booking.booking_status|lower }}">{{ booking.booking_status }}</span><button class="button button-dark button-small no-print" type="button" onclick="window.print()">Print ticket</button></aside>
+  </article>
+  <div class="confirmation-actions"><a class="button button-accent" href="{% url 'movie_list' %}">Find another movie <span aria-hidden="true">→</span></a><a class="text-link" href="{% url 'home' %}">Back to home</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'booking/admin_base.html' %}
+{% block title %}Theatres — Cinewave Control Room{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><span class="eyebrow eyebrow-dark">YOUR CINEMA LOCATIONS</span><h1>Theatres<span class="heading-dot">.</span></h1><p>Manage your venues, capacity and availability.</p></div><a class="button button-accent" href="{% url 'theatre_create' %}">+ Add a theatre</a></div>
+<form class="admin-filter" method="get"><input type="search" name="q" value="{{ search }}" placeholder="Search theatres"><select name="city"><option value="">All cities</option>{% for item in cities %}<option value="{{ item }}" {% if item == selected_city %}selected{% endif %}>{{ item }}</option>{% endfor %}</select><button class="button button-dark button-small">Filter</button></form>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>THEATRE</th><th>LOCATION</th><th>CAPACITY</th><th>SHOWS</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>
+{% for theatre in theatres %}<tr><td><strong>{{ theatre.theatre_name }}</strong><span class="table-secondary">{{ theatre.contact_number|default:"" }}</span></td><td>{{ theatre.location|default:"—" }}<span class="table-secondary">{{ theatre.city|default:"" }}</span></td><td>{{ theatre.total_seats }}</td><td>{{ theatre.show_count }}</td><td><span class="status-pill status-{{ theatre.theatre_status|default:'inactive'|lower }}">{{ theatre.theatre_status|default:"Inactive" }}</span></td><td><div class="table-actions"><a href="{% url 'manage_shows' %}?theatre={{ theatre.theatre_id }}">Shows</a><a href="{% url 'theatre_edit' theatre.theatre_id %}">Edit</a><a class="danger-link" href="{% url 'theatre_delete' theatre.theatre_id %}">Delete</a></div></td></tr>{% empty %}<tr><td colspan="6" class="table-empty">No theatres found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

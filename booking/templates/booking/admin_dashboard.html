@@ -1,0 +1,23 @@
+{% extends 'booking/admin_base.html' %}
+{% block title %}Overview — Cinewave Control Room{% endblock %}
+{% block content %}
+<div class="admin-page-heading"><div><span class="eyebrow eyebrow-dark">YOUR CINEMA AT A GLANCE</span><h1>Good to see you<span class="heading-dot">.</span></h1><p>Here’s what’s happening across your screens today.</p></div><a class="button button-accent" href="{% url 'show_create' %}">+ Schedule a show</a></div>
+<div class="metric-grid">
+  <article class="metric-card"><span class="metric-label">TOTAL MOVIES</span><strong>{{ movie_count }}</strong><a href="{% url 'manage_movies' %}">Manage movies <span>→</span></a><span class="metric-icon">▣</span></article>
+  <article class="metric-card"><span class="metric-label">THEATRES</span><strong>{{ theatre_count }}</strong><a href="{% url 'manage_theatres' %}">View venues <span>→</span></a><span class="metric-icon">▤</span></article>
+  <article class="metric-card"><span class="metric-label">TOTAL SHOWS</span><strong>{{ show_count }}</strong><a href="{% url 'manage_shows' %}">View schedule <span>→</span></a><span class="metric-icon">◷</span></article>
+  <article class="metric-card"><span class="metric-label">BOOKINGS</span><strong>{{ booking_count }}</strong><a href="{% url 'manage_bookings' %}">View bookings <span>→</span></a><span class="metric-icon">▧</span></article>
+  <article class="metric-card metric-card-dark"><span class="metric-label">TICKETS SOLD</span><strong>{{ tickets_sold }}</strong><span class="metric-footnote">From confirmed bookings</span><span class="metric-icon">✦</span></article>
+  <article class="metric-card metric-card-dark"><span class="metric-label">PAID REVENUE</span><strong>₹{{ revenue }}</strong><span class="metric-footnote">Confirmed & paid bookings</span><span class="metric-icon">₹</span></article>
+  <article class="metric-card metric-card-soft"><span class="metric-label">TODAY’S SHOWS</span><strong>{{ today_shows }}</strong><span class="metric-footnote">Scheduled for today</span></article>
+  <article class="metric-card metric-card-soft"><span class="metric-label">CANCELLED BOOKINGS</span><strong>{{ cancelled_bookings }}</strong><span class="metric-footnote">All-time count</span></article>
+</div>
+<div class="admin-panels">
+  <section class="admin-panel"><div class="panel-heading"><div><span class="eyebrow eyebrow-dark">ON THE MARQUEE</span><h2>Upcoming shows</h2></div><a class="text-link" href="{% url 'manage_shows' %}">See schedule →</a></div>
+    {% if upcoming_shows %}<div class="compact-table">{% for show in upcoming_shows %}<div class="compact-row"><div class="date-block"><strong>{{ show.show_date|date:"d" }}</strong><span>{{ show.show_date|date:"M" }}</span></div><div class="compact-main"><strong>{{ show.movie.movie_title }}</strong><span>{{ show.theatre.theatre_name }} · {{ show.theatre.city }}</span></div><span class="compact-time">{{ show.show_time|time:"g:i A" }}</span></div>{% endfor %}</div>{% else %}<div class="table-empty">No upcoming shows scheduled.</div>{% endif %}
+  </section>
+  <section class="admin-panel"><div class="panel-heading"><div><span class="eyebrow eyebrow-dark">RECENT ACTIVITY</span><h2>Latest bookings</h2></div><a class="text-link" href="{% url 'manage_bookings' %}">View all →</a></div>
+    {% if recent_bookings %}<div class="compact-table">{% for booking in recent_bookings %}<a class="compact-row compact-row-link" href="{% url 'manage_booking_detail' booking.booking_id %}"><div class="avatar-dot">{{ booking.customer_name|slice:":1"|upper }}</div><div class="compact-main"><strong>{{ booking.customer_name }}</strong><span>{{ booking.show.movie.movie_title }} · #{{ booking.booking_id }}</span></div><span class="status-pill status-{{ booking.booking_status|lower }}">{{ booking.booking_status }}</span></a>{% endfor %}</div>{% else %}<div class="table-empty">Your bookings will appear here.</div>{% endif %}
+  </section>
+</div>
+{% endblock %}
